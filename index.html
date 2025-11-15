@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruslan Gumerov</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            color: #000224;
+            background-color: #FCFCFC;
+        }
+
+        .container {
+            max-width: 40%;
+            padding: 20px 20px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }
+
+        p, ul {
+            margin-bottom: 16px;
+        }
+
+        ul {
+            list-style-position: outside;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 50%;
+            }
+        }
+
+        .image-container {
+            position: fixed;
+            right: 0px;
+            top: 40px;
+            text-align: right;
+        }
+
+        .image-container img {
+            max-height: 200px;
+            width: auto;
+            display: inline-block;
+            margin: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .image-links {
+            margin-top: 16px;
+            padding-right: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: right;
+        }
+
+        .image-links a {
+            display: block;
+        }
+
+        .inline-links {
+            margin-top: 16px;
+            padding-right: 20px;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .inline-links a {
+            display: inline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+                padding-right: 20px;
+            }
+            
+            .image-container {
+                position: static;
+                margin: 20px 0 20px 20px;
+            }
+            
+            .image-links,
+            .inline-links {
+                padding-right: 20px;
+            }
+        }
+    </style>
+    <script>
+        var blinkImg = new Image();
+        blinkImg.src = 'blink.png';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var img = document.querySelector('.image-container img');
+            
+            blinkImg.onload = function() {
+                console.log('Blink image preloaded!');
+            };
+            
+            img.addEventListener('click', function() {
+                console.log('Click detected!');
+                var originalSrc = this.src;
+                this.src = blinkImg.src;
+                
+                setTimeout(() => {
+                    this.src = originalSrc;
+                }, 100);
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <div class="image-container">
+        <img src="Subject.png" alt="Subject">
+        <div class="image-links">
+            <a href="https://github.com/HHAHAXY" target="_blank">github.com/HHAHAXY</a>
+            <a href="https://linkedin.com/in/ruslan-gumerov/" target="_blank">linkedin.com/in/ruslan-gumerov/</a>
+            <a href="https://cal.com/ruslan-gumerov" target="_blank">cal.com/ruslan-gumerov</a>
+        </div>
+        <div class="inline-links">
+            <a href="mailto:ruslan0gumerov@gmail.com">email</a>, <a href="cv1.pdf">CV</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h1>Ruslan Gumerov</h1>
+        <ul>
+            <li>I'm a scientist and engineer. My goal is to enable longer and healthier lives for people on Earth.</li>
+            <li>I was born in Moscow. I've lived in France, Thailand, and Georgia before settling in Singapore for my PhD.</li>
+        </ul>
+        <h2>Projects</h2>
+        <ul>
+            <li><b>Current status</b>: doing great things under supervision of profs. Jan Gruber and Brian Kennedy at National University of Singapore.</li>
+            <li>Consulted small-scale startups (drug target prioritization strategies).</li>
+            <li>Worked on infrastructure for analysis and visualization of large-scale OMICS data at Insilico Medicine (pipelines, data storage, visualization, LLM-based annotation engine).</li>
+            <li>Developed ML models for drug target identification at Insilico Medicine.</li>
+            <li>Authored lecture course on advanced analysis of single cell sequencing data.</li>
+        </ul>
+        
+        <h2>Education</h2>
+        <ul>
+            <li>PhD from National University of Singapore (ongoing).</li>
+            <li>M2 from Paris-Saclay University (Analysis of biological and medicinal data).</li>
+            <li>BSc+MSc from Moscow State University, dept. of Computational biology and Bioengineering (first class honours).</li>
+        </ul>
+    </div>
+</body>
+</html>
